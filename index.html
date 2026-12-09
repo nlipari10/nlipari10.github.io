@@ -47,6 +47,15 @@ body{background:var(--bg);overflow:hidden}
 .bio{max-width:52ch;text-align:center;font-size:clamp(18px,2.4vw,21px);line-height:1.6}
 .bio p{margin:0 0 1em}
 .page h1 .about{margin:.3em 0 .6em}
+.jobs{width:min(100%,640px);text-align:left;display:grid;gap:10px}
+.jobs details{background:#c0c0c0;border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:inset -1px -1px #808080,inset 1px 1px #dfdfdf}
+.jobs summary{list-style:none;cursor:pointer;padding:12px 14px;font:700 clamp(20px,3.6vw,26px)/1.2 "Times New Roman",Times,Tinos,serif;color:#0000ee;text-decoration:underline;display:flex;gap:10px;align-items:baseline}
+.jobs summary::-webkit-details-marker{display:none}
+.jobs summary::before{content:"+";flex:none;font:700 14px/18px Tahoma,Verdana,sans-serif;width:18px;text-align:center;color:#000;background:#fff;border:1px solid #808080;text-decoration:none}
+.jobs details[open] summary::before{content:"\2212"}
+.jobs summary:focus-visible{outline:1px dotted #000;outline-offset:-6px}
+.jobs details>div{background:#fff;margin:0 6px 6px;padding:12px 14px;border:2px solid;border-color:#808080 #fff #fff #808080;font-size:18px;line-height:1.5}
+.jobs details>div p{margin:0 0 .6em}.jobs details>div p:last-child{margin:0}
 .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .shot,.ghost{width:min(46vw,260px);aspect-ratio:1;border-radius:50%;object-fit:cover}
@@ -68,6 +77,11 @@ body{background:var(--bg);overflow:hidden}
     <a href="#contact" style="--t:1.9s" aria-label="Contact"><span class="w contact" data-t="Contact" aria-hidden="true"><span>Contact</span></span></a>
   </nav>
 </main>
+<section class="page" id="work" hidden aria-labelledby="work-h">
+  <h1 id="work-h" aria-label="Work"><span class="w work" aria-hidden="true"><span style="--h:1.25;--y:-2px">W</span><span style="--h:.92;--y:6px">o</span><span style="--h:1;--y:8px">r</span><span style="--h:1.3;--y:-4px">k</span></span></h1>
+  <div class="jobs"><!-- WORK ENTRIES: <details><summary>Place</summary><div>verbatim detail</div></details> --></div>
+  <a class="btn" href="#">&larr; Back</a>
+</section>
 <section class="page" id="about" hidden aria-labelledby="about-h">
   <h1 id="about-h" aria-label="About"><span class="w about" aria-hidden="true"><span>About</span></span></h1>
   <div class="bio"><p>Fluent in content, SEO, product. Outside-the-box thinker. Lover of sports and movies. Appreciator of a small budget. A pleasure to have in meetings. Hater of slop, jargon, blandness.</p></div>
