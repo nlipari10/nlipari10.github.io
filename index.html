@@ -32,6 +32,19 @@ body{background:var(--bg);overflow:hidden}
 .contact{position:relative;font-size:1.1em;font-family:Arial,Helvetica,"Liberation Sans",sans-serif;font-weight:700;letter-spacing:-.01em;margin-top:.15em}
 .contact::before{content:attr(data-t);position:absolute;left:0;bottom:.08em;color:#c4c4c4;transform-origin:0 100%;transform:skewX(62deg) scaleY(.42);z-index:-1;white-space:nowrap}
 .contact span{background:linear-gradient(90deg,#e8127c,#ff5a1f 22%,#ffc400 42%,#a6d608 58%,#1fa04a 70%,#1e5fd8 85%,#6a1fb0);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* Section pages */
+.page{position:fixed;inset:0;z-index:10;background:#fff;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:32px 16px;text-align:center;font:18px/1.4 "Times New Roman",Times,Tinos,serif;color:#000}
+.page[hidden]{display:none}
+.page h1{margin:0 0 8px;font-size:clamp(52px,13vw,96px);font-weight:700}
+.page h1 .w{font-family:Arial,Helvetica,"Liberation Sans",sans-serif}
+.links{display:grid;gap:22px;justify-items:center}
+.links small{display:block;font:bold 13px Tahoma,Verdana,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#808080}
+.links a{font-size:clamp(22px,5vw,30px);color:#0000ee;text-decoration:underline;overflow-wrap:anywhere}
+.links a:visited{color:#551a8b}
+.btn{font:13px Tahoma,Verdana,sans-serif;color:#000;background:#c0c0c0;border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:inset -1px -1px #808080,inset 1px 1px #dfdfdf;padding:8px 18px;min-height:36px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:active{border-color:#404040 #fff #fff #404040}
+.btn:focus-visible{outline:1px dotted #000;outline-offset:-5px}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .shot,.ghost{width:min(46vw,260px);aspect-ratio:1;border-radius:50%;object-fit:cover}
 .shot{position:absolute;left:50%;top:50%;margin:calc(min(46vw,260px)/-2);z-index:3;box-shadow:0 18px 50px #0003;animation:pop .4s ease-out both,vanish .5s 1.2s ease-in forwards}
@@ -52,9 +65,23 @@ body{background:var(--bg);overflow:hidden}
     <a href="#contact" style="--t:1.9s" aria-label="Contact"><span class="w contact" data-t="Contact" aria-hidden="true"><span>Contact</span></span></a>
   </nav>
 </main>
+<section class="page" id="contact" hidden aria-labelledby="contact-h">
+  <h1 id="contact-h" aria-label="Contact"><span class="w contact" data-t="Contact" aria-hidden="true"><span>Contact</span></span></h1>
+  <div class="links">
+    <div>
+      <small>Email</small>
+      <div class="row"><a href="mailto:nliparibusiness@gmail.com">nliparibusiness@gmail.com</a> <button class="btn" type="button" id="copy">Copy</button></div>
+    </div>
+    <div>
+      <small>LinkedIn</small>
+      <a href="https://www.linkedin.com/in/nicholas-lipari-47a500128/" target="_blank" rel="noopener">linkedin.com/in/nicholas-lipari</a>
+    </div>
+  </div>
+  <a class="btn" href="#">&larr; Back</a>
+</section>
 <script>
 {
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const stage = document.getElementById('stage'), w = innerWidth, h = innerHeight, n = 32;
     for (let i = 0; i < n; i++) {
       const a = (i / n) * Math.PI * 2 + Math.random() * .5, r = .25 + Math.random() * .45;
@@ -65,6 +92,12 @@ body{background:var(--bg);overflow:hidden}
       stage.prepend(g);
     }
   }
+  const pages = [...document.querySelectorAll('.page')];
+  const route = () => { const id = location.hash.slice(1); pages.forEach(p => p.hidden = p.id !== id); };
+  addEventListener('hashchange', route);
+  route();
+  const copy = document.getElementById('copy');
+  copy.onclick = () => navigator.clipboard.writeText('nliparibusiness@gmail.com').then(() => { copy.textContent = 'Copied!'; setTimeout(() => copy.textContent = 'Copy', 1500); }, () => {});
 }
 </script>
 </body>
