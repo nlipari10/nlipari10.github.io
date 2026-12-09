@@ -44,6 +44,9 @@ body{background:var(--bg);overflow:hidden}
 .btn{font:13px Tahoma,Verdana,sans-serif;color:#000;background:#c0c0c0;border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:inset -1px -1px #808080,inset 1px 1px #dfdfdf;padding:8px 18px;min-height:36px;cursor:pointer;text-decoration:none;display:inline-block}
 .btn:active{border-color:#404040 #fff #fff #404040}
 .btn:focus-visible{outline:1px dotted #000;outline-offset:-5px}
+.bio{max-width:60ch;text-align:left;font-size:clamp(18px,2.4vw,21px);line-height:1.6}
+.bio p{margin:0 0 1em}
+.page h1 .about{margin:.3em 0 .2em}
 .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .shot,.ghost{width:min(46vw,260px);aspect-ratio:1;border-radius:50%;object-fit:cover}
@@ -65,6 +68,11 @@ body{background:var(--bg);overflow:hidden}
     <a href="#contact" style="--t:1.9s" aria-label="Contact"><span class="w contact" data-t="Contact" aria-hidden="true"><span>Contact</span></span></a>
   </nav>
 </main>
+<section class="page" id="about" hidden aria-labelledby="about-h">
+  <h1 id="about-h" aria-label="About"><span class="w about" aria-hidden="true"><span>About</span></span></h1>
+  <div class="bio"><!-- ABOUT TEXT: paste verbatim --></div>
+  <a class="btn" href="#">&larr; Back</a>
+</section>
 <section class="page" id="contact" hidden aria-labelledby="contact-h">
   <h1 id="contact-h" aria-label="Contact"><span class="w contact" data-t="Contact" aria-hidden="true"><span>Contact</span></span></h1>
   <div class="links">
