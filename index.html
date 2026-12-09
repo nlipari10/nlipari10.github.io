@@ -1,13 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Portfolio</title>
-  <meta name="description" content="Personal portfolio">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nick Lipari</title>
+<meta name="description" content="Nick Lipari">
+<link rel="preload" as="image" href="headshot.jpg">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#101114)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);overflow:hidden}
+.stage{position:fixed;inset:0;display:grid;place-items:center;animation:shake .45s .3s both}
+.shot,.ghost{width:min(46vw,260px);aspect-ratio:1;border-radius:50%;object-fit:cover}
+.shot{position:relative;z-index:2;box-shadow:0 18px 50px #0003;animation:pop .4s ease-out both}
+.ghost{position:absolute;left:50%;top:50%;z-index:1;pointer-events:none;animation:echo 1.3s var(--d) cubic-bezier(.2,.7,.3,1) both}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translate(-9px,5px)}40%{transform:translate(8px,-6px)}60%{transform:translate(-5px,3px)}80%{transform:translate(3px,-2px)}}
+@keyframes echo{0%{transform:translate(-50%,-50%) scale(.9);opacity:.9}70%{opacity:.85}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(var(--s));opacity:0}}
+@media (prefers-reduced-motion:reduce){.stage{animation:none}.ghost{display:none}.shot{animation-duration:.3s}}
+</style>
 </head>
-<body style="font-family: system-ui, sans-serif; max-width: 40rem; margin: 4rem auto; padding: 0 1rem;">
-  <h1>Coming soon</h1>
-  <p>Placeholder page. The real design goes here.</p>
+<body>
+<main class="stage" id="stage">
+  <img class="shot" id="shot" src="headshot.jpg" alt="Nick Lipari" width="640" height="640">
+</main>
+<script>
+{
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const stage = document.getElementById('stage'), w = innerWidth, h = innerHeight, n = 32;
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + Math.random() * .5, r = .25 + Math.random() * .45;
+      const g = new Image();
+      g.src = 'headshot.jpg'; g.alt = ''; g.className = 'ghost';
+      g.style.cssText = `--x:${Math.cos(a) * w * r}px;--y:${Math.sin(a) * h * r}px;--s:${(.5 + Math.random() * .9).toFixed(2)};--d:${Math.round(Math.random() * 350)}ms`;
+      g.addEventListener('animationend', () => g.remove());
+      stage.prepend(g);
+    }
+  }
+}
+</script>
 </body>
 </html>
