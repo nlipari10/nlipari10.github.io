@@ -55,6 +55,7 @@ body{background:var(--bg);overflow:hidden}
 .jobs details[open] summary::before{content:"\2212"}
 .jobs summary:focus-visible{outline:1px dotted #000;outline-offset:-6px}
 .jobs details>div{background:#fff;margin:0 6px 6px;padding:12px 14px;border:2px solid;border-color:#808080 #fff #fff #808080;font-size:18px;line-height:1.5}
+.jobs .logo{display:block;max-height:90px;max-width:min(100%,280px);width:auto;height:auto;margin:4px 0 12px}
 .jobs details>div p{margin:0 0 .6em}.jobs details>div p:last-child{margin:0}
 .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -79,7 +80,13 @@ body{background:var(--bg);overflow:hidden}
 </main>
 <section class="page" id="work" hidden aria-labelledby="work-h">
   <h1 id="work-h" aria-label="Work"><span class="w work" aria-hidden="true"><span style="--h:1.25;--y:-2px">W</span><span style="--h:.92;--y:6px">o</span><span style="--h:1;--y:8px">r</span><span style="--h:1.3;--y:-4px">k</span></span></h1>
-  <div class="jobs"><!-- WORK ENTRIES: <details><summary>Place</summary><div>verbatim detail</div></details> --></div>
+  <div class="jobs">
+    <details><summary>Almo Pro AV</summary><div><img class="logo" src="logos/almo.png" alt="Almo Pro AV logo"><!-- ROLES: Almo Pro AV --></div></details>
+    <details><summary>SaverLife</summary><div><img class="logo" src="logos/saverlife.png" alt="SaverLife logo"><!-- ROLES: SaverLife --></div></details>
+    <details><summary>New York State Department of Health</summary><div><img class="logo" src="logos/nysdoh.png" alt="New York State Department of Health logo"><!-- ROLES: New York State Department of Health --></div></details>
+    <details><summary>Buffalo Distilling Co</summary><div><img class="logo" src="logos/buffalodistilling.png" alt="Buffalo Distilling Co logo"><!-- ROLES: Buffalo Distilling Co --></div></details>
+    <details><summary>Brandmint Marketing</summary><div><img class="logo" src="logos/brandmint.png" alt="Brandmint Marketing logo"><!-- ROLES: Brandmint Marketing --></div></details>
+  </div>
   <a class="btn" href="#">&larr; Back</a>
 </section>
 <section class="page" id="about" hidden aria-labelledby="about-h">
