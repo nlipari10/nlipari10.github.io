@@ -6,28 +6,116 @@
 <title>Nick Lipari</title>
 <meta name="description" content="Nick Lipari">
 <link rel="preload" as="image" href="headshot.jpg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#101114)}
+:root{color-scheme:light;--bg:#fff}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{background:var(--bg);overflow:hidden}
-.stage{position:fixed;inset:0;display:grid;place-items:center;animation:shake .45s .3s both}
+.stage{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(24px,5vh,44px);animation:shake .45s .3s both}
+.menu{display:flex;flex-direction:column;align-items:center;gap:clamp(4px,2vh,22px);position:relative;z-index:2;font-size:clamp(44px,11vw,84px)}
+.menu a{display:block;text-decoration:none;padding:8px 12px;opacity:0;animation:rise .5s var(--t) ease-out both}
+.menu a:focus-visible{outline:2px dotted #000;outline-offset:2px}
+.menu a:hover .w{filter:brightness(1.12)}
+.w{display:inline-flex;align-items:flex-end;line-height:1;font-family:"Arial Black","Arial Bold",Gadget,"Archivo Black",sans-serif}
+.w span{display:inline-block}
+/* Work: light blue, dark blue outline, extruded up-right, wavy */
+.work{transform:rotate(-3deg);font-size:1.12em}
+.work span{color:#33ccff;-webkit-text-stroke:1px #0033cc;transform-origin:50% 100%;transform:translateY(var(--y)) scaleY(var(--h));
+  filter:drop-shadow(1px -1px 0 #0000a8) drop-shadow(1px -1px 0 #0000a8) drop-shadow(1px -1px 0 #0000a8) drop-shadow(1px -1px 0 #0000a8) drop-shadow(1px -1px 0 #0000a8) drop-shadow(1px -1px 0 #0000a8)}
+/* About: tall, yellow to orange, deep brown extrusion, slanting up */
+.about{transform:skewY(-14deg) scaleY(1.45);letter-spacing:-.02em}
+.about span{background:linear-gradient(180deg,#ffe100 15%,#ffb000 55%,#ff7a00);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(1px 1px 0 #7a2600) drop-shadow(1px 1px 0 #7a2600) drop-shadow(1px 1px 0 #7a2600) drop-shadow(1px 1px 0 #7a2600) drop-shadow(1px 1px 0 #6a2000) drop-shadow(1px 1px 0 #6a2000) drop-shadow(1px 1px 0 #6a2000) drop-shadow(1px 1px 0 #5a1a00) drop-shadow(1px 1px 0 #5a1a00)}
+/* Contact: rainbow, grey shadow cast back on the floor */
+.contact{position:relative;font-size:1.1em;font-family:Arial,Helvetica,"Liberation Sans",sans-serif;font-weight:700;letter-spacing:-.01em;margin-top:.15em}
+.contact::before{content:attr(data-t);position:absolute;left:0;bottom:.08em;color:#c4c4c4;transform-origin:0 100%;transform:skewX(62deg) scaleY(.42);z-index:-1;white-space:nowrap}
+.contact span{background:linear-gradient(90deg,#e8127c,#ff5a1f 22%,#ffc400 42%,#a6d608 58%,#1fa04a 70%,#1e5fd8 85%,#6a1fb0);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* Section pages */
+.page{position:fixed;inset:0;z-index:10;background:#fff;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:28px;padding:32px 16px;text-align:center;font:18px/1.4 "Times New Roman",Times,Tinos,serif;color:#000}
+.page[hidden]{display:none}
+.page h1{margin:0 0 8px;font-size:clamp(52px,13vw,96px);font-weight:700}
+.page h1 .w{font-family:Arial,Helvetica,"Liberation Sans",sans-serif}
+.links{display:grid;gap:22px;justify-items:center}
+.links small{display:block;font:bold 13px Tahoma,Verdana,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#808080}
+.links a{font-size:clamp(22px,5vw,30px);color:#0000ee;text-decoration:underline;overflow-wrap:anywhere}
+.links a:visited{color:#551a8b}
+.btn{font:13px Tahoma,Verdana,sans-serif;color:#000;background:#c0c0c0;border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:inset -1px -1px #808080,inset 1px 1px #dfdfdf;padding:8px 18px;min-height:36px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:active{border-color:#404040 #fff #fff #404040}
+.btn:focus-visible{outline:1px dotted #000;outline-offset:-5px}
+.bio{max-width:52ch;text-align:center;font-size:clamp(18px,2.4vw,21px);line-height:1.6}
+.bio p{margin:0 0 1em}
+.page h1 .about{margin:.3em 0 .6em}
+.jobs{width:min(100%,640px);text-align:left;display:grid;gap:10px}
+.jobs details{background:#c0c0c0;border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:inset -1px -1px #808080,inset 1px 1px #dfdfdf}
+.jobs summary{list-style:none;cursor:pointer;padding:12px 14px;font:700 clamp(20px,3.6vw,26px)/1.2 "Times New Roman",Times,Tinos,serif;color:#0000ee;text-decoration:underline;display:flex;gap:10px;align-items:baseline}
+.jobs summary::-webkit-details-marker{display:none}
+.jobs summary::before{content:"+";flex:none;font:700 14px/18px Tahoma,Verdana,sans-serif;width:18px;text-align:center;color:#000;background:#fff;border:1px solid #808080;text-decoration:none}
+.jobs details[open] summary::before{content:"\2212"}
+.jobs summary:focus-visible{outline:1px dotted #000;outline-offset:-6px}
+.jobs details>div{background:#fff;margin:0 6px 6px;padding:12px 14px;border:2px solid;border-color:#808080 #fff #fff #808080;font-size:18px;line-height:1.5}
+.jobs .logo{display:block;max-height:90px;max-width:min(100%,280px);width:auto;height:auto;margin:4px 0 12px}
+.jobs .blurb{font-style:italic}
+.jobs hr{border:0;border-top:2px groove #c0c0c0;margin:14px 0}
+.jobs h3{margin:14px 0 6px;font:700 20px/1.3 "Times New Roman",Times,Tinos,serif;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px}
+.jobs h3 span{font-weight:400;color:#555;white-space:nowrap}
+.jobs ul{margin:0 0 6px;padding-left:1.2em}.jobs li{margin:0 0 .45em}
+.jobs details>div p{margin:0 0 .6em}.jobs details>div p:last-child{margin:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .shot,.ghost{width:min(46vw,260px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover}
-.shot{position:relative;z-index:2;box-shadow:0 18px 50px #0003;animation:pop .4s ease-out both}
+.shot{position:absolute;left:50%;top:50%;margin:calc(min(46vw,260px)/-2);z-index:3;box-shadow:0 18px 50px #0003;animation:pop .4s ease-out both,vanish .5s 1.2s ease-in forwards}
+@keyframes vanish{to{opacity:0;transform:scale(.85);visibility:hidden}}
 .ghost{position:absolute;left:50%;top:50%;z-index:1;pointer-events:none;animation:echo 1.3s var(--d) cubic-bezier(.2,.7,.3,1) both}
 @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 @keyframes shake{0%,100%{transform:none}20%{transform:translate(-9px,5px)}40%{transform:translate(8px,-6px)}60%{transform:translate(-5px,3px)}80%{transform:translate(3px,-2px)}}
 @keyframes echo{0%{transform:translate(-50%,-50%) scale(.9);opacity:.9}70%{opacity:.85}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(var(--s));opacity:0}}
-@media (prefers-reduced-motion:reduce){.stage{animation:none}.ghost{display:none}.shot{animation-duration:.3s}}
+@media (prefers-reduced-motion:reduce){.stage{animation:none}.menu a{animation:rise .3s both}.ghost{display:none}.shot{animation:vanish .3s 1s forwards}}
 </style>
 </head>
 <body>
 <main class="stage" id="stage">
   <img class="shot" id="shot" src="headshot.jpg" alt="Nick Lipari" width="640" height="640">
+  <nav class="menu" aria-label="Main">
+    <a href="#work" style="--t:1.6s" aria-label="Work"><span class="w work" aria-hidden="true"><span style="--h:1.25;--y:-2px">W</span><span style="--h:.92;--y:6px">o</span><span style="--h:1;--y:8px">r</span><span style="--h:1.3;--y:-4px">k</span></span></a>
+    <a href="#about" style="--t:1.75s" aria-label="About"><span class="w about" aria-hidden="true"><span>About</span></span></a>
+    <a href="#contact" style="--t:1.9s" aria-label="Contact"><span class="w contact" data-t="Contact" aria-hidden="true"><span>Contact</span></span></a>
+  </nav>
 </main>
+<section class="page" id="work" hidden aria-labelledby="work-h">
+  <h1 id="work-h" aria-label="Work"><span class="w work" aria-hidden="true"><span style="--h:1.25;--y:-2px">W</span><span style="--h:.92;--y:6px">o</span><span style="--h:1;--y:8px">r</span><span style="--h:1.3;--y:-4px">k</span></span></h1>
+  <div class="jobs">
+    <details><summary>Almo Pro AV</summary><div><img class="logo" src="logos/almo.png" alt="Almo Pro AV logo"><p class="blurb">Almo Pro AV is a value-added distributor of commercial audio-visual equipment. We work with our vendor partners to make sure that their products are being sold to the correct reseller or end user.</p><hr><h3>Content Marketing Manager <span>2025 – Present</span></h3><ul><li>Managed end-to-end content production for the A+ Content Program, from ideation through publishing, including content calendar management, timeline coordination, and cross-functional stakeholder reviews.</li><li>Generated a 14% increase in sales (over $10,000,000) and an additional $400,000 in partner revenue in the program&#x27;s first year through a data-driven content strategy and optimization.</li><li>Achieved a 163% higher Time on Page, 36.8% lower Bounce Rate, 26.1% lower Exit Rate, and 49% decrease in Pageviews to Start a Quote through continuous performance analysis and iterative improvement.</li><li>Built semi-automated AI-powered tools to improve internal metrics such as &quot;content score&quot; and increase SEO, AEO, and GEO visibility.</li></ul><h3>Content Marketing Specialist <span>2022–2025</span></h3><ul><li>Created and managed marketing content for 40,000+ products in the Almo Pro AV product database while maintaining accuracy and brand consistency standards across all channels.</li><li>Managed content production workflows with third-party contractors, establishing clear brand guidelines and quality standards for external content creators.</li><li>Trained and managed new hires and summer interns on content workflow processes, best practices, and brand voice alignment.</li></ul></div></details>
+    <details><summary>SaverLife</summary><div><img class="logo" src="logos/saverlife.png" alt="SaverLife logo"><p class="blurb">SaverLife is a nonprofit that ensures that everyone has an opportunity to build financial stability and wealth. We mainly focus on making sure that low- and moderate-income Americans are given the tools and information they need to succeed.</p><hr><h3>Marketing Contractor <span>2026 – Present</span></h3><ul><li>Managed company social media accounts, including responding to comments, answering community questions, and fostering audience engagement across platforms.</li><li>Published and optimized blog content in WordPress, conducting keyword research and implementing on-page SEO improvements including meta descriptions, headers, and internal linking.</li><li>Audited and refreshed existing content to improve search performance, engagement, and SEO metrics.</li><li>Created interactive engagement content using Typeform and managed community responses across social media channels.</li></ul></div></details>
+    <details><summary>New York State Department of Health</summary><div><img class="logo" src="logos/nysdoh.png" alt="New York State Department of Health logo"><p class="blurb">During the COVID-19 pandemic, I worked on the contact tracing team and was later promoted to case investigator, doing my part to stop the spread of the disease.</p><hr><h3>Case Investigator <span>2021–2022</span></h3><ul><li>Used a web-based CRM platform to interview individuals and collect contact information according to HIPAA guidelines.</li><li>Coordinated with cross-functional contact tracing teams to ensure timely follow-up and data integrity.</li><li>Maintained detailed records and communicated complex information clearly to stakeholders and supervisors.</li></ul><h3>Contact Tracer <span>2020–2021</span></h3><ul><li>Logged contact information into state database and maintained detailed records for effective data collection and analysis.</li><li>Provided clear communication and guidance to contacts regarding quarantine instructions and available social services.</li></ul></div></details>
+    <details><summary>Buffalo Distilling Co</summary><div><img class="logo" src="logos/buffalodistilling.png" alt="Buffalo Distilling Co logo"><p class="blurb">Worked with a local distillery, advising on social media strategy. Our goal was to highlight that Buffalo Distilling Co only used 100% local grains, fruits, and honey sourced from small farms in the region.</p><hr><h3>Social Media Marketing Intern <span>2020</span></h3><ul><li>Created content and wrote copy for multiple social media channels and Google Ads.</li><li>Educated consumers on the brand&#x27;s mission, values, and policies, while matching the brand&#x27;s goals.</li></ul></div></details>
+    <details><summary>Brandmint Marketing</summary><div><img class="logo" src="logos/brandmint.png" alt="Brandmint Marketing logo"><p class="blurb">Worked with Brandmint Marketing to assist with the first-ever &quot;Super City Rochester&quot;, a pop culture and comic con event with over 5,000 attendees.</p><hr><h3>Marketing Intern <span>2019</span></h3><ul><li>Sat on the board of directors for the event.</li><li>Contacted and negotiated successful deals with vendors for the event.</li><li>Performed and assisted with word-of-mouth and face-to-face marketing efforts.</li><li>Ensured day-of-event success by executing various tasks to make the event run smoothly.</li></ul></div></details>
+  </div>
+  <a class="btn" href="#">&larr; Back</a>
+</section>
+<section class="page" id="about" hidden aria-labelledby="about-h">
+  <h1 id="about-h" aria-label="About"><span class="w about" aria-hidden="true"><span>About</span></span></h1>
+  <div class="bio"><p>Fluent in content, SEO, product. Outside-the-box thinker. Lover of sports and movies. Appreciator of a small budget. A pleasure to have in meetings. Hater of slop, jargon, blandness.</p></div>
+  <a class="btn" href="#">&larr; Back</a>
+</section>
+<section class="page" id="contact" hidden aria-labelledby="contact-h">
+  <h1 id="contact-h" aria-label="Contact"><span class="w contact" data-t="Contact" aria-hidden="true"><span>Contact</span></span></h1>
+  <div class="links">
+    <div>
+      <small>Email</small>
+      <div class="row"><a href="mailto:nliparibusiness@gmail.com">nliparibusiness@gmail.com</a> <button class="btn" type="button" id="copy">Copy</button></div>
+    </div>
+    <div>
+      <small>LinkedIn</small>
+      <a href="https://www.linkedin.com/in/nicholas-lipari-47a500128/" target="_blank" rel="noopener">linkedin.com/in/nicholas-lipari</a>
+    </div>
+  </div>
+  <a class="btn" href="#">&larr; Back</a>
+</section>
 <script>
 {
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const stage = document.getElementById('stage'), w = innerWidth, h = innerHeight, n = 32;
     for (let i = 0; i < n; i++) {
       const a = (i / n) * Math.PI * 2 + Math.random() * .5, r = .25 + Math.random() * .45;
@@ -38,6 +126,12 @@ body{background:var(--bg);overflow:hidden}
       stage.prepend(g);
     }
   }
+  const pages = [...document.querySelectorAll('.page')];
+  const route = () => { const id = location.hash.slice(1); pages.forEach(p => p.hidden = p.id !== id); };
+  addEventListener('hashchange', route);
+  route();
+  const copy = document.getElementById('copy');
+  copy.onclick = () => navigator.clipboard.writeText('nliparibusiness@gmail.com').then(() => { copy.textContent = 'Copied!'; setTimeout(() => copy.textContent = 'Copy', 1500); }, () => {});
 }
 </script>
 </body>
