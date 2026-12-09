@@ -6,15 +6,32 @@
 <title>Nick Lipari</title>
 <meta name="description" content="Nick Lipari">
 <link rel="preload" as="image" href="headshot.jpg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#101114)}
+:root{color-scheme:light;--bg:#fff}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{background:var(--bg);overflow:hidden}
 .stage{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(24px,5vh,44px);animation:shake .45s .3s both}
-.menu{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,2vh,16px);position:relative;z-index:2}
-.menu a{font:600 clamp(18px,3.4vw,24px)/1 Inter,system-ui,sans-serif;color:light-dark(#141414,#f2f2f2);text-decoration:none;padding:12px 4px;opacity:0;animation:rise .5s var(--t) ease-out both}
-.menu a:hover,.menu a:focus-visible{text-decoration:underline;text-underline-offset:6px;outline:none}
+.menu{display:flex;flex-direction:column;align-items:center;gap:clamp(4px,2vh,22px);position:relative;z-index:2;font-size:clamp(44px,11vw,84px)}
+.menu a{display:block;text-decoration:none;padding:8px 12px;opacity:0;animation:rise .5s var(--t) ease-out both}
+.menu a:focus-visible{outline:2px dotted #000;outline-offset:2px}
+.menu a:hover .w{filter:brightness(1.12)}
+.w{display:inline-flex;align-items:flex-end;line-height:1;font-family:"Arial Black","Arial Bold",Gadget,"Archivo Black",sans-serif}
+.w span{display:inline-block}
+/* Work: light blue, dark blue outline, extruded up-right, wavy */
+.work{transform:rotate(-3deg);font-size:1.12em}
+.work span{color:#33ccff;-webkit-text-stroke:1px #0033cc;transform-origin:50% 100%;transform:translateY(var(--y)) scaleY(var(--h));
+  filter:drop-shadow(1px -1px 0 #0000a8) drop-shadow(1px -1px 0 #0000a8) drop-shadow(1px -1px 0 #0000a8) drop-shadow(1px -1px 0 #0000a8) drop-shadow(1px -1px 0 #0000a8) drop-shadow(1px -1px 0 #0000a8)}
+/* About: tall, yellow to orange, deep brown extrusion, slanting up */
+.about{transform:skewY(-14deg) scaleY(1.45);letter-spacing:-.02em}
+.about span{background:linear-gradient(180deg,#ffe100 15%,#ffb000 55%,#ff7a00);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(1px 1px 0 #7a2600) drop-shadow(1px 1px 0 #7a2600) drop-shadow(1px 1px 0 #7a2600) drop-shadow(1px 1px 0 #7a2600) drop-shadow(1px 1px 0 #6a2000) drop-shadow(1px 1px 0 #6a2000) drop-shadow(1px 1px 0 #6a2000) drop-shadow(1px 1px 0 #5a1a00) drop-shadow(1px 1px 0 #5a1a00)}
+/* Contact: rainbow, grey shadow cast back on the floor */
+.contact{position:relative;font-size:1.1em;font-family:Arial,Helvetica,"Liberation Sans",sans-serif;font-weight:700;letter-spacing:-.01em;margin-top:.15em}
+.contact::before{content:attr(data-t);position:absolute;left:0;bottom:.08em;color:#c4c4c4;transform-origin:0 100%;transform:skewX(62deg) scaleY(.42);z-index:-1;white-space:nowrap}
+.contact span{background:linear-gradient(90deg,#e8127c,#ff5a1f 22%,#ffc400 42%,#a6d608 58%,#1fa04a 70%,#1e5fd8 85%,#6a1fb0);-webkit-background-clip:text;background-clip:text;color:transparent}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .shot,.ghost{width:min(46vw,260px);aspect-ratio:1;border-radius:50%;object-fit:cover}
 .shot{position:absolute;left:50%;top:50%;margin:calc(min(46vw,260px)/-2);z-index:3;box-shadow:0 18px 50px #0003;animation:pop .4s ease-out both,vanish .5s 1.2s ease-in forwards}
@@ -30,9 +47,9 @@ body{background:var(--bg);overflow:hidden}
 <main class="stage" id="stage">
   <img class="shot" id="shot" src="headshot.jpg" alt="Nick Lipari" width="640" height="640">
   <nav class="menu" aria-label="Main">
-    <a href="#work" style="--t:1.6s">Work</a>
-    <a href="#about" style="--t:1.75s">About</a>
-    <a href="#contact" style="--t:1.9s">Contact</a>
+    <a href="#work" style="--t:1.6s" aria-label="Work"><span class="w work" aria-hidden="true"><span style="--h:1.25;--y:-2px">W</span><span style="--h:.92;--y:6px">o</span><span style="--h:1;--y:8px">r</span><span style="--h:1.3;--y:-4px">k</span></span></a>
+    <a href="#about" style="--t:1.75s" aria-label="About"><span class="w about" aria-hidden="true"><span>About</span></span></a>
+    <a href="#contact" style="--t:1.9s" aria-label="Contact"><span class="w contact" data-t="Contact" aria-hidden="true"><span>Contact</span></span></a>
   </nav>
 </main>
 <script>
